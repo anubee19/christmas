@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas, Shikha ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:Georgia,serif;color:white;background:#10151c url("christmas-background.png") center/cover fixed;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(135deg,rgba(4,15,15,.55),rgba(20,5,20,.48));z-index:0;pointer-events:none}
+.lights,.container,.music-control{position:relative;z-index:2}
+.lights{position:fixed;top:0;width:100%;display:flex;justify-content:space-around;padding:12px;pointer-events:none}
+.bulb{width:11px;height:17px;border-radius:50%;background:#ffe28b;box-shadow:0 0 16px #ffdf83;animation:blink 1s infinite alternate}
+.bulb:nth-child(3n){background:#ff6685;box-shadow:0 0 16px #ff6685}
+.bulb:nth-child(2n){animation-delay:.5s}
+@keyframes blink{to{opacity:.35}}
+.snow{position:fixed;top:-20px;color:white;pointer-events:none;z-index:1;animation:snowfall linear infinite;text-shadow:0 0 8px white}
+@keyframes snowfall{to{transform:translateY(110vh) translateX(35px) rotate(360deg)}}
+.container{min-height:100vh;padding:95px 16px 60px;display:flex;align-items:center;justify-content:center;text-align:center}
+.screen{width:100%;max-width:650px;animation:appear 1s ease}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:clamp(34px,7vw,55px);color:#ffe4a4;text-shadow:0 0 20px #ffb65d;margin:15px 0}
+.subtitle{font-size:18px;line-height:1.8;color:#fff2df}
+.tree{font-size:85px;margin:15px;filter:drop-shadow(0 0 15px #ffdf91);animation:glow 2s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 30px #ffdf91)}}
+button{cursor:pointer;font-family:Georgia,serif;transition:.3s}
+.start{background:linear-gradient(135deg,#c91f49,#83132f);color:white;border:1px solid #ffb6c5;border-radius:40px;padding:16px 25px;font-size:17px;margin-top:25px;box-shadow:0 0 25px #ff668577}
+.start:hover{transform:scale(1.07);box-shadow:0 0 35px #ff779b}
+.music-control{position:fixed;bottom:18px;right:15px;background:#7c1934;border:1px solid #ffb8c7;color:white;border-radius:30px;padding:12px 18px;z-index:20}
+.letter{background:rgba(39,13,27,.88);backdrop-filter:blur(12px);border:1px solid #ffb5c8;border-radius:22px;padding:30px 25px;box-shadow:0 0 35px #ff6c9366;text-align:left}
+.letter h2{color:#ffdfac;text-align:center;font-size:27px;margin-bottom:25px}
+.message-line{color:#fff3e8;font-size:17px;line-height:1.9;margin:15px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.signature{color:#ffb9d0;font-size:23px;text-align:right;font-style:italic;margin-top:28px;line-height:1.8}
+.game-box{background:rgba(30,10,25,.83);backdrop-filter:blur(12px);border:1px solid #ffb8c5;border-radius:22px;padding:25px 18px;margin-top:25px;box-shadow:0 0 25px #ff668544}
+.score{color:#ffe6a8;font-size:24px;margin:20px}
+.star{background:#ffe49b;border:0;border-radius:50%;width:55px;height:55px;font-size:27px;margin:8px;box-shadow:0 0 18px #ffe49b;animation:float 1.5s infinite alternate}
+@keyframes float{to{transform:translateY(-8px)}}
+.gift{font-size:85px;animation:bounce 1s infinite alternate}
+@keyframes bounce{to{transform:translateY(-12px) rotate(5deg)}}
+.final-message{text-align:left;color:#fff1e7;font-size:18px;line-height:1.9}
+.final-message strong{color:#ffb7ce}
+.hidden{display:none!important}
+.heart{position:fixed;bottom:-30px;pointer-events:none;z-index:30;animation:heartup 4s linear forwards}
+@keyframes heartup{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+footer{margin-top:28px;color:#ffe2cf;font-size:14px}
+@media(max-width:480px){.letter{padding:23px 17px}.letter h2{font-size:23px}.message-line{font-size:16px}}
+</style>
+</head>
+<body>
+<audio id="christmasMusic" loop preload="auto">
+  <source src="song.mp2" type="audio/mpeg">
+</audio>
+<button class="music-control hidden" id="musicToggle" onclick="toggleMusic()">🎵 Music ON</button>
+<div class="lights" id="lights"></div>
+
+<div class="container">
+<section class="screen" id="opening">
+  <p class="subtitle">✨ A little Christmas magic awaits ✨</p>
+  <div class="tree">🎄</div>
+  <h1>Merry Christmas,<br>My Shikha ❤️</h1>
+  <p class="subtitle">There's a little surprise waiting for you in this magical Christmas wonderland.<br><br>Made with all my heart, just for you. 💗</p>
+  <button class="start" onclick="openLetter()">💌 Open Your Christmas Letter, Princess</button>
+  <footer>With endless love, from your Aaru ❤️</footer>
+</section>
+
+<section class="screen hidden" id="letterScreen">
+  <div class="letter">
+    <h2>🎄 A Letter for My Princess 🎄</h2>
+    <div id="message"></div>
+    <div class="signature" id="signature"></div>
+  </div>
+  <button class="start hidden" id="gameButton" onclick="startGame()">🎁 Play Our Little Christmas Game</button>
+</section>
+
+<section class="screen hidden" id="gameScreen">
+  <h1>⭐ Christmas Star Hunt ⭐</h1>
+  <p class="subtitle">Santa has lost his magical Christmas stars!<br>Can you collect five and unlock your gift?</p>
+  <div class="game-box">
+    <div class="score">⭐ <span id="score">0</span> / 5</div>
+    <p class="subtitle">Tap any five stars, princess! 💗</p>
+    <div id="stars"></div>
+  </div>
+  <p class="subtitle" style="margin-top:20px">Every star carries a little piece of my love. ❤️</p>
+</section>
+
+<section class="screen hidden" id="giftScreen">
+  <div class="gift">🎁</div>
+  <h1>Your Christmas Gift!</h1>
+  <p class="subtitle">You found all five magical stars! ❤️</p>
+  <div class="game-box final-message">
+    Heheee, you did it!! 😂❤️
+    <br><br>
+    Look at you collecting all those stars! I'm so proud of my little Christmas princess. ⭐
+    <br><br>
+    Okay, jokes apart...
+    <br><br>
+    I really wish I could be with you right now. I'd pull you into the biggest hug, hold your hand and probably annoy you the entire evening. 🤭
+    <br><br>
+    I don't know how many Christmases we'll get to spend together in the future, but I really hope we get to make lots of beautiful memories.
+    <br><br>
+    I want the silly moments, the random laughs, the little arguments, the hugs, the kisses and everything in between.
+    <br><br>
+    And please remember, no matter how far apart we are, you've always got your Aaru cheering for you and loving you like crazy.
+    <br><br>
+    You're my favourite person, my favourite notification and definitely my favourite reason to smile. ❤️
+    <br><br>
+    Merry Christmas, Shikhuuu! I love you soooo much. 💋
+    <br><br>
+    <strong>Now come here and collect your virtual Christmas hug! 🤗❤️</strong>
+    <div class="signature">Your fav Aaru ❤️😘💋</div>
+  </div>
+  <button class="start" onclick="celebrate()">❤️ One Last Surprise</button>
+  <div id="lastSurprise" class="hidden">
+    <div class="tree">🎄❤️🎄</div>
+    <h1>You're My Favourite Gift.</h1>
+    <p class="subtitle">Today, tomorrow and every Christmas that comes after this. 💗</p>
+    <h2 style="color:#ffc1d1;margin-top:25px">Your fav Aaru ❤️😘💋</h2>
+    <p style="font-size:35px;margin-top:20px">💗 💋 🧸 💞</p>
+  </div>
+</section>
+</div>
+
+<script>
+for(let i=0;i<25;i++){
+  const bulb=document.createElement("div");
+  bulb.className="bulb";
+  document.getElementById("lights").appendChild(bulb);
+}
+for(let i=0;i<75;i++){
+  const snow=document.createElement("div");
+  snow.className="snow";
+  snow.textContent=Math.random()>.5?"❄":"•";
+  snow.style.left=Math.random()*100+"vw";
+  snow.style.opacity=Math.random();
+  snow.style.fontSize=(8+Math.random()*17)+"px";
+  snow.style.animationDuration=(5+Math.random()*10)+"s";
+  snow.style.animationDelay=(-Math.random()*12)+"s";
+  document.body.appendChild(snow);
+}
+
+const music=document.getElementById("christmasMusic");
+const musicToggle=document.getElementById("musicToggle");
+
+function toggleMusic(){
+  if(music.paused){
+    music.play().then(()=>musicToggle.textContent="🎵 Music ON")
+      .catch(()=>musicToggle.textContent="▶ Play Music");
+  }else{
+    music.pause();
+    musicToggle.textContent="🔇 Music OFF";
+  }
+}
+
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+const lines=[
+  "Hiiiii my favourite girl!! ❤️",
+  "Merryyyy Christmas, Shikhuuu! 🎄😘",
+  "Sooo... guess who has a little surprise for you? Hehe 🤭",
+  "I wish I was there with you right now, honestly.",
+  "We'd probably be fighting over who gets to put the star on top of the Christmas tree 😂",
+  "And I'd definitely steal a few kisses when you weren't looking. 🙈",
+  "I wish we could sit together, watch Christmas lights, eat something yummy and just enjoy being with each other.",
+  "But since I can't magically appear at your doorstep (trust me, I'd love to), here's a little something from me. 💗",
+  "I hope you smile while going through this, because making you smile is literally one of my favourite things.",
+  "Okayyy enough of my talking now... I've got a little game for you, princess! 🎁",
+  "And don't cheat, I'm watching you! 😂❤️"
+];
+
+function typeWriter(text,element,speed,callback){
+  let index=0;
+  function type(){
+    if(index<text.length){
+      element.textContent+=text.charAt(index++);
+      let delay=speed;
+      if(/[.,!?]/.test(text.charAt(index-1))) delay+=130;
+      setTimeout(type,delay);
+    }else if(callback) callback();
+  }
+  type();
+}
+
+function openLetter(){
+  music.volume=.5;
+  music.play().then(()=>{
+    musicToggle.classList.remove("hidden");
+    musicToggle.textContent="🎵 Music ON";
+  }).catch(()=>{
+    musicToggle.classList.remove("hidden");
+    musicToggle.textContent="▶ Play Music";
+  });
+
+  showScreen("letterScreen");
+  const message=document.getElementById("message");
+  const signature=document.getElementById("signature");
+  message.innerHTML="";
+  signature.innerHTML="";
+  document.getElementById("gameButton").classList.add("hidden");
+
+  let index=0;
+  function nextLine(){
+    if(index>=lines.length){
+      typeWriter("Your fav Aaru ❤️😘💋",signature,85,()=>{
+        document.getElementById("gameButton").classList.remove("hidden");
+      });
+      return;
+    }
+    const p=document.createElement("p");
+    p.className="message-line";
+    message.appendChild(p);
+    typeWriter(lines[index],p,48,()=>{
+      index++;
+      setTimeout(nextLine,650);
+    });
+  }
+  nextLine();
+}
+
+let score=0;
+function startGame(){
+  score=0;
+  document.getElementById("score").textContent=score;
+  showScreen("gameScreen");
+  makeStars();
+}
+
+function makeStars(){
+  const area=document.getElementById("stars");
+  area.innerHTML="";
+  for(let i=0;i<10;i++){
+    const star=document.createElement("button");
+    star.className="star";
+    star.textContent="⭐";
+    star.onclick=function(){
+      if(star.disabled)return;
+      star.disabled=true;
+      star.textContent="✨";
+      star.style.opacity=".3";
+      score++;
+      document.getElementById("score").textContent=score;
+      createHeart();
+      if(score===5){
+        setTimeout(()=>{
+          showScreen("giftScreen");
+          heartRain();
+        },700);
+      }
+    };
+    area.appendChild(star);
+  }
+}
+
+function createHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.textContent=["❤️","💗","💕","💖","💋","😘"][Math.floor(Math.random()*6)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(18+Math.random()*25)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+}
+
+function heartRain(){
+  for(let i=0;i<40;i++)setTimeout(createHeart,i*100);
+}
+
+function celebrate(){
+  document.getElementById("lastSurprise").classList.remove("hidden");
+  heartRain();
+}
+</script>
+</body>
+</html>
